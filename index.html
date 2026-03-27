@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sneha Mohalanobish | Software Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070d1a;
+  --bg-soft:#0d1426;
+  --panel:#101a31;
+  --panel-2:#172342;
+  --line:rgba(151, 177, 255, .24);
+  --text:#e8eeff;
+  --muted:#9caed8;
+  --accent:#78f0d8;
+  --accent-2:#52a9ff;
+  --warn:#ffd167;
+  --radius:20px;
+  --shadow:0 28px 55px rgba(1,4,18,.45);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Space Grotesk",sans-serif;
+  color:var(--text);
+  background:radial-gradient(circle at 15% -10%, rgba(82,169,255,.18), transparent 45%), radial-gradient(circle at 85% 10%, rgba(120,240,216,.12), transparent 40%), var(--bg);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  opacity:.32;
+  background-image:
+    linear-gradient(rgba(82,169,255,.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(82,169,255,.22) 1px, transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(circle at center, black 40%, transparent 100%);
+  animation:gridDrift 18s linear infinite;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.16;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+nav{
+  position:fixed;
+  inset:0 0 auto 0;
+  z-index:20;
+  border-bottom:1px solid var(--line);
+  background:rgba(7,13,26,.72);
+  backdrop-filter:blur(14px);
+}
+
+.nav-wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:1rem 1.4rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+}
+
+.brand{
+  font-family:"IBM Plex Mono",monospace;
+  font-weight:600;
+  letter-spacing:.08em;
+  color:var(--accent);
+}
+
+.nav-links{
+  display:flex;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+
+.nav-links a{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.85rem;
+  letter-spacing:.02em;
+  position:relative;
+  transition:color .25s ease;
+}
+
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  transition:width .25s ease;
+}
+
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+
+main{padding-top:82px}
+section{padding:5.8rem 1.3rem}
+.container{max-width:1180px;margin:0 auto}
+
+.hero{
+  min-height:calc(100vh - 82px);
+  display:grid;
+  gap:2rem;
+  align-items:center;
+  grid-template-columns:1.2fr .8fr;
+}
+
+.terminal{
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:linear-gradient(160deg, rgba(16,26,49,.95), rgba(8,13,25,.94));
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  transform:translateY(22px);
+  opacity:0;
+  animation:fadeLift .9s ease forwards;
+}
+
+.terminal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:.9rem 1rem;
+  border-bottom:1px solid var(--line);
+  background:rgba(9,14,28,.9);
+}
+
+.dot-group{display:flex;gap:.45rem}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot.r{background:#ff6b6b}
+.dot.y{background:#ffd166}
+.dot.g{background:#06d6a0}
+
+.terminal-title{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.75rem;
+  color:var(--muted);
+}
+
+.terminal-body{
+  padding:1.4rem;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.9rem;
+  color:#cae8ff;
+  line-height:1.8;
+}
+
+.line{display:block;opacity:0;transform:translateY(7px)}
+.line.show{animation:lineIn .5s ease forwards}
+.prompt{color:var(--accent)}
+.value{color:var(--warn)}
+
+.hero-copy h1{
+  font-size:clamp(2.2rem, 4.5vw, 4rem);
+  line-height:1.06;
+  margin:.8rem 0;
+}
+
+.kicker{
+  display:inline-block;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.78rem;
+  color:var(--accent);
+  letter-spacing:.12em;
+}
+
+.hero-copy p{
+  max-width:55ch;
+  color:var(--muted);
+  line-height:1.75;
+}
+
+.social-links{
+  display:flex;
+  gap:.7rem;
+  flex-wrap:wrap;
+  margin-top:1rem;
+}
+
+.social-link{
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:rgba(16,26,49,.55);
+  transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.social-link:hover{
+  transform:translateY(-3px);
+  border-color:rgba(120,240,216,.8);
+  box-shadow:0 10px 20px rgba(5,16,40,.45);
+}
+
+.social-link svg{
+  width:22px;
+  height:22px;
+  display:block;
+}
+
+.social-link:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+.hero-actions{
+  display:flex;
+  gap:.8rem;
+  flex-wrap:wrap;
+  margin-top:1.5rem;
+}
+
+.btn{
+  border:none;
+  border-radius:999px;
+  padding:.8rem 1.4rem;
+  text-decoration:none;
+  font-weight:600;
+  font-size:.85rem;
+  cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.btn-primary{
+  color:#051322;
+  background:linear-gradient(120deg,var(--accent),var(--accent-2));
+  box-shadow:0 14px 26px rgba(82,169,255,.28);
+}
+
+.btn-ghost{
+  color:var(--text);
+  border:1px solid var(--line);
+  background:rgba(16,26,49,.45);
+}
+
+.btn:hover{transform:translateY(-4px)}
+
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(100px,1fr));
+  gap:.8rem;
+  margin-top:1.7rem;
+}
+
+.metric{
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:.85rem;
+  background:rgba(16,26,49,.5);
+}
+
+.metric strong{
+  display:block;
+  font-size:1.35rem;
+  color:var(--accent);
+}
+
+.metric span{
+  color:var(--muted);
+  font-size:.77rem;
+}
+
+.section-head{margin-bottom:2rem}
+.section-head h2{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:1.1rem;
+  color:var(--accent);
+  margin-bottom:.6rem;
+}
+.section-head p{color:var(--muted)}
+
+.card{
+  background:linear-gradient(160deg, rgba(16,26,49,.9), rgba(10,17,32,.9));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:1.4rem;
+  box-shadow:var(--shadow);
+  transform:translateY(30px);
+  opacity:0;
+  transition:transform .45s ease, box-shadow .45s ease, border-color .45s ease;
+  will-change:transform;
+}
+
+.card.show{transform:translateY(0);opacity:1}
+
+.card:hover{
+  border-color:rgba(120,240,216,.55);
+  box-shadow:0 26px 50px rgba(4,11,30,.66);
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:1rem;
+}
+
+.about-text{
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.tech-stack{display:grid;gap:.7rem}
+.tech-item{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:.7rem .8rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.7rem;
+  background:rgba(23,35,66,.6);
+}
+
+.bar{
+  width:52%;
+  height:6px;
+  border-radius:999px;
+  background:rgba(82,169,255,.2);
+  position:relative;
+  overflow:hidden;
+}
+
+.bar > i{
+  position:absolute;
+  inset:0 auto 0 0;
+  width:var(--w,70%);
+  border-radius:inherit;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  transform-origin:left;
+  transform:scaleX(0);
+}
+
+.card.show .bar > i{animation:grow .9s ease forwards}
+
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1rem;
+}
+
+.skill-title{
+  font-family:"IBM Plex Mono",monospace;
+  color:var(--text);
+  margin-bottom:.9rem;
+}
+
+.chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.chip{
+  font-size:.78rem;
+  border:1px solid rgba(82,169,255,.34);
+  border-radius:999px;
+  padding:.38rem .72rem;
+  background:rgba(82,169,255,.11);
+  color:#cfe7ff;
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  transition:transform .25s ease, background .25s ease;
+}
+.chip:hover{transform:translateY(-2px);background:rgba(120,240,216,.2)}
+
+.chip img{
+  width:16px;
+  height:16px;
+  object-fit:contain;
+  flex:0 0 16px;
+}
+
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(250px,1fr));
+  gap:1rem;
+}
+
+.cert-card{
+  display:grid;
+  gap:1.2rem;
+}
+
+.cert-slider{
+  position:relative;
+  overflow:hidden;
+  border-radius:16px;
+}
+
+.cert-track{
+  display:flex;
+  transition:transform .5s ease;
+  position:relative;
+  z-index:1;
+}
+
+.cert-slide{
+  min-width:50%;
+  padding:.35rem;
+}
+
+.cert-slide img{
+  width:100%;
+  height:min(70vh, 520px);
+  object-fit:contain;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:linear-gradient(140deg, rgba(16,26,49,.95), rgba(9,14,28,.95));
+}
+
+.cert-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:rgba(10,17,32,.85);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  z-index:2;
+  transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.cert-arrow svg{
+  width:18px;
+  height:18px;
+  fill:var(--text);
+}
+
+.cert-arrow:hover{
+  transform:translateY(-50%) scale(1.05);
+  border-color:rgba(120,240,216,.7);
+  box-shadow:0 12px 20px rgba(5,16,40,.45);
+}
+
+.cert-arrow.left{left:12px}
+.cert-arrow.right{right:12px}
+
+.cert-meta{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.8rem;
+  margin-top:.9rem;
+}
+
+.cert-count{
+  font-family:"IBM Plex Mono",monospace;
+  color:var(--muted);
+  letter-spacing:.06em;
+  font-size:.8rem;
+}
+
+.video-track{
+  display:flex;
+  transition:transform .5s ease;
+  position:relative;
+  z-index:1;
+}
+
+.video-slide{
+  min-width:50%;
+  padding:.35rem;
+}
+
+.video-slide img{
+  width:100%;
+  height:280px;
+  object-fit:cover;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:linear-gradient(140deg, rgba(16,26,49,.95), rgba(9,14,28,.95));
+}
+
+.video-count{
+  font-family:"IBM Plex Mono",monospace;
+  color:var(--muted);
+  letter-spacing:.06em;
+  font-size:.8rem;
+}
+
+.project-image{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:14px;
+  border:1px solid var(--line);
+  margin-bottom:1rem;
+  transition:transform .35s ease, filter .35s ease;
+}
+
+.project-card{
+  overflow:hidden;
+}
+
+.project-card:hover .project-image{
+  transform:scale(1.04);
+  filter:brightness(1.05);
+}
+
+.project-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.8rem;
+  margin-bottom:.6rem;
+}
+
+.project-tag{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.68rem;
+  border:1px solid var(--line);
+  color:var(--muted);
+  padding:.2rem .55rem;
+  border-radius:999px;
+}
+
+.project-body{
+  color:var(--muted);
+  line-height:1.7;
+  font-size:.95rem;
+}
+
+.project-links{
+  margin-top:1rem;
+  display:flex;
+  gap:.55rem;
+}
+
+.project-links a{
+  text-decoration:none;
+  color:var(--text);
+  font-size:.78rem;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:.35rem .62rem;
+  transition:background .2s ease;
+}
+
+.project-links a:hover{background:rgba(82,169,255,.15)}
+
+.more-projects{
+  padding-top:1.1rem;
+}
+
+.more-projects-card{
+  text-align:center;
+}
+
+.more-projects-card p{
+  color:var(--muted);
+  margin-bottom:1rem;
+  line-height:1.7;
+}
+
+.more-projects-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+}
+
+.more-projects-btn svg{
+  width:16px;
+  height:16px;
+}
+
+.timeline{display:grid;gap:1rem}
+.t-item{
+  position:relative;
+  padding-left:1.3rem;
+}
+.t-item::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.35rem;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 4px rgba(120,240,216,.18);
+}
+.t-item::after{
+  content:"";
+  position:absolute;
+  left:4px;
+  top:1.2rem;
+  bottom:-1rem;
+  width:1px;
+  background:rgba(120,240,216,.3);
+}
+.t-item:last-child::after{display:none}
+
+.role{font-weight:600}
+.meta{font-size:.82rem;color:var(--muted);margin:.2rem 0 .6rem}
+.points{color:var(--muted);line-height:1.7;padding-left:1rem}
+
+.contact-wrap{
+  display:grid;
+  gap:1rem;
+  grid-template-columns:1fr 1fr;
+}
+
+.contact-info p{
+  color:var(--muted);
+  line-height:1.8;
+  margin-bottom:.7rem;
+}
+
+.quick-list{display:grid;gap:.55rem}
+.quick-list span{
+  font-family:"IBM Plex Mono",monospace;
+  color:#c7d5ff;
+  font-size:.82rem;
+}
+
+form{display:grid;gap:.8rem}
+input,textarea{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:.8rem .9rem;
+  color:var(--text);
+  background:rgba(6,12,25,.7);
+  font-family:inherit;
+}
+input:focus,textarea:focus{outline:1px solid rgba(120,240,216,.65)}
+textarea{resize:vertical;min-height:120px}
+
+footer{
+  padding:2rem 1.3rem 2.8rem;
+  color:var(--muted);
+  text-align:center;
+  font-size:.82rem;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .6s ease, transform .6s ease;
+}
+
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@keyframes fadeLift{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes lineIn{
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes grow{
+  to{transform:scaleX(1)}
+}
+
+@keyframes gridDrift{
+  from{transform:translateY(0)}
+  to{transform:translateY(56px)}
+}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:2.8rem}
+  .about-grid,.contact-wrap,.skills-grid,.projects-grid{grid-template-columns:1fr}
+  .cert-slide{min-width:100%}
+  .video-slide{min-width:100%}
+}
+
+@media (max-width:640px){
+  .metrics{grid-template-columns:1fr 1fr}
+  .nav-wrap{padding:1rem}
+  section{padding:4.8rem 1rem}
+  .cert-slide img{height:320px}
+  .cert-arrow{width:38px;height:38px}
+  .video-slide img{height:220px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-wrap">
+    <div class="brand">SNEHA.dev</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#videos">Videos</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section>
+    <div class="container hero">
+      <div class="hero-copy reveal">
+        <span class="kicker">HELLO, I AM</span>
+        <h1>Sneha Mohalanobish</h1>
+        <p><strong>BCA Student</strong> | Web Developer | Aspiring Software Engineer</p>
+        <div class="social-links">
+          <a class="social-link" href="https://tinyurl.com/mryux8u4" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile" title="LinkedIn">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+              <path fill="#0A66C2" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04c-1.86 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.38-1.85c3.61 0 4.27 2.38 4.27 5.48v6.26zM5.32 7.43A2.07 2.07 0 1 1 5.32 3.3a2.07 2.07 0 0 1 0 4.13zM7.1 20.45H3.53V9H7.1v11.45z"/>
+            </svg>
+          </a>
+          <a class="social-link" href="https://github.com/SnehaJK33" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" title="GitHub">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+              <path fill="#ffffff" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.2.8-.6v-2c-3.3.7-4-1.4-4-1.4c-.6-1.5-1.4-1.9-1.4-1.9c-1.2-.8.1-.8.1-.8c1.3.1 2 1.4 2 1.4c1.2 2 3.1 1.4 3.9 1.1c.1-.9.5-1.4.8-1.7c-2.7-.3-5.4-1.3-5.4-5.8c0-1.3.5-2.5 1.3-3.3c-.2-.3-.6-1.6.1-3.2c0 0 1.1-.4 3.5 1.3a12 12 0 0 1 6.3 0c2.4-1.7 3.5-1.3 3.5-1.3c.7 1.6.3 2.9.1 3.2c.8.8 1.3 2 1.3 3.3c0 4.5-2.7 5.5-5.4 5.8c.5.4.9 1.2.9 2.4v3.5c0 .4.2.7.8.6A12 12 0 0 0 12 .3z"/>
+            </svg>
+          </a>
+          <a class="social-link" href="mailto:snehamohalanobish@gmail.com" aria-label="Send email to Sneha" title="Email">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+              <path fill="#78f0d8" d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.2l9 5.8l9-5.8V7l-9 5.8L3 7z"/>
+            </svg>
+          </a>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore Projects</a>
+          <a class="btn btn-ghost" href="#contact">Contact Me</a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong data-target="4">0</strong><span>Major Projects</span></div>
+          <div class="metric"><strong data-target="3">0</strong><span>Internships</span></div>
+          <div class="metric"><strong data-target="12">0</strong><span>Core Skills</span></div>
+        </div>
+      </div>
+
+      <div class="terminal reveal" id="terminal">
+        <div class="terminal-head">
+          <div class="dot-group">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          </div>
+          <div class="terminal-title">sneha@portfolio:~</div>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+          <span class="line"><span class="prompt">$</span> whoami</span>
+          <span class="line"><span class="value">Sneha Mohalanobish</span></span>
+          <span class="line"><span class="prompt">$</span> focus --current</span>
+          <span class="line"><span class="value">Web Development, Secure APIs, Problem Solving</span></span>
+          <span class="line"><span class="prompt">$</span> status</span>
+          <span class="line"><span class="value">Open to internships and developer opportunities</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>// About</h2>
+        <p>Technical profile and current learning trajectory.</p>
+      </div>
+      <div class="about-grid">
+        <article class="card reveal">
+          <p class="about-text">BCA student with strong skills in web development, Python programming, and cybersecurity fundamentals. Experienced in building secure, data-driven applications, integrating APIs, and developing automation tools. Passionate about creating efficient, user-focused solutions and continuously improving technical expertise.</p>
+        </article>
+        <aside class="card reveal">
+          <div class="tech-stack">
+            <div class="tech-item"><span>Frontend Engineering</span><div class="bar"><i style="--w:88%"></i></div></div>
+            <div class="tech-item"><span>Backend/API Work</span><div class="bar"><i style="--w:74%"></i></div></div>
+            <div class="tech-item"><span>Problem Solving (DSA)</span><div class="bar"><i style="--w:80%"></i></div></div>
+            <div class="tech-item"><span>Security Awareness</span><div class="bar"><i style="--w:70%"></i></div></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>// Skills</h2>
+        <p>Programming stack, development tools, and computer science fundamentals.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="card reveal">
+          <h3 class="skill-title">Programming</h3>
+          <div class="chips">
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="">C</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="">C++</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="">Java</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="">Python</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="">JavaScript</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3 class="skill-title">Frontend</h3>
+          <div class="chips">
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="">HTML5</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="">CSS3</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="">Responsive Design</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="">UI/UX</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3 class="skill-title">Backend</h3>
+          <div class="chips">
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="">REST APIs</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v14/icons/json.svg" alt="">JSON</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3 class="skill-title">Database</h3>
+          <div class="chips">
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="">MySQL</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="">MongoDB</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3 class="skill-title">Core CS</h3>
+          <div class="chips">
+            <span class="chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v14/icons/leetcode.svg" alt="">DSA</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="">OOP</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v14/icons/cisco.svg" alt="">Networks</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="">OS</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="">DBMS</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3 class="skill-title">Tools</h3>
+          <div class="chips">
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="">Git</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original-wordmark.svg" alt="">GitHub</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="">VS Code</span>
+            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="">Postman</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>// Projects</h2>
+        <p>Selected builds with technical scope and outcomes.</p>
+      </div>
+      <div class="projects-grid">
+        <article class="card reveal tilt project-card">
+          <img class="project-image" src="images/mindbloom.png" alt="MindBloom project screenshot">
+          <div class="project-head"><h3>MindBloom</h3><span class="project-tag">Web App</span></div>
+          <p class="project-body">Mental wellness platform with assessments, journaling workflows, and conversational assistant support to improve daily reflection consistency.</p>
+          <div class="project-links"><a href="#">Case Study</a><a href="#">Source</a></div>
+        </article>
+        <article class="card reveal tilt project-card">
+          <img class="project-image" src="images/disaster.png" alt="Disaster Relief Agent project screenshot">
+          <div class="project-head"><h3>Disaster Relief Agent</h3><span class="project-tag">Automation</span></div>
+          <p class="project-body">Automated disaster report summarization pipeline with structured output and PDF generation for faster response communication.</p>
+          <div class="project-links"><a href="#">Case Study</a><a href="#">Source</a></div>
+        </article>
+        <article class="card reveal tilt project-card">
+          <img class="project-image" src="images/pet.png" alt="Virtual Pet Simulator project screenshot">
+          <div class="project-head"><h3>Virtual Pet Simulator</h3><span class="project-tag">Interactive UI</span></div>
+          <p class="project-body">State-driven browser simulator with event loops, status rules, and animated interactions to improve engagement and UX flow.</p>
+          <div class="project-links"><a href="#">Case Study</a><a href="#">Source</a></div>
+        </article>
+        <article class="card reveal tilt project-card">
+          <img class="project-image" src="images/forest.png" alt="Deforestation Analysis project screenshot">
+          <div class="project-head"><h3>Deforestation Analysis</h3><span class="project-tag">Data Analysis</span></div>
+          <p class="project-body">District-level trend analysis project for understanding deforestation patterns, identifying outliers, and presenting practical insights.</p>
+          <div class="project-links"><a href="#">Case Study</a><a href="#">Source</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="more-projects">
+    <div class="container">
+      <div class="card reveal more-projects-card">
+        <h3>Want to see more projects?</h3>
+        <p>I have highlighted only 4 projects here. For more projects and code repositories, visit my GitHub profile.</p>
+        <a class="btn btn-primary more-projects-btn" href="https://github.com/SnehaJK33" target="_blank" rel="noopener noreferrer" aria-label="Open Sneha GitHub profile">
+          <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+            <path fill="#051322" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.2.8-.6v-2c-3.3.7-4-1.4-4-1.4c-.6-1.5-1.4-1.9-1.4-1.9c-1.2-.8.1-.8.1-.8c1.3.1 2 1.4 2 1.4c1.2 2 3.1 1.4 3.9 1.1c.1-.9.5-1.4.8-1.7c-2.7-.3-5.4-1.3-5.4-5.8c0-1.3.5-2.5 1.3-3.3c-.2-.3-.6-1.6.1-3.2c0 0 1.1-.4 3.5 1.3a12 12 0 0 1 6.3 0c2.4-1.7 3.5-1.3 3.5-1.3c.7 1.6.3 2.9.1 3.2c.8.8 1.3 2 1.3 3.3c0 4.5-2.7 5.5-5.4 5.8c.5.4.9 1.2.9 2.4v3.5c0 .4.2.7.8.6A12 12 0 0 0 12 .3z"/>
+          </svg>
+          Visit My GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>// Experience</h2>
+        <p>Internship timeline and technical contribution highlights.</p>
+      </div>
+      <div class="card reveal">
+        <div class="timeline">
+          <div class="t-item">
+            <div class="role">Full Stack Web Development Intern</div>
+            <div class="meta">Unified Mentor | February 2025 - March 2025</div>
+            <ul class="points">
+              <li>Built interactive web applications with strong focus on responsive behavior and client-side logic.</li>
+              <li>Delivered Virtual Pet Simulator and Gym Management modules.</li>
+            </ul>
+          </div>
+          <div class="t-item">
+            <div class="role">Cyber Security Intern</div>
+            <div class="meta">Euphoria GenX | May 2025 - July 2025</div>
+            <ul class="points">
+              <li>Developed an email breach notification workflow using public breach APIs.</li>
+              <li>Improved understanding of data privacy and threat-surface evaluation.</li>
+            </ul>
+          </div>
+          <div class="t-item">
+            <div class="role">General Management Intern</div>
+            <div class="meta">Jeevan Jagrati Foundation (Virtual) | May 2025 - October 2025</div>
+            <ul class="points">
+              <li>Assisted in planning and execution of virtual awareness campaigns and events.</li>
+              <li>Managed communication, documentation, and daily coordination tasks.</li>
+              <li>Collaborated with cross-functional teams to support smooth project operations.</li>
+            </ul>
+          </div>
+          <div class="t-item">
+            <div class="role">Python Developer Intern</div>
+            <div class="meta">Outrix | June 2025 - July 2025</div>
+            <ul class="points">
+              <li>Implemented API-based weather application with robust JSON parsing.</li>
+              <li>Strengthened debugging and backend integration skills.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="awards">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>// Awards & Achievements</h2>
+        <p>Academic recognitions and consistent performance milestones.</p>
+      </div>
+      <div class="card reveal">
+        <div class="timeline">
+          <div class="t-item">
+            <div class="role">Swami Vivekananda Merit-cum-Means Scholarship (SVMCM)</div>
+            <div class="meta">Class 10-12, BCA 1st Year and 2nd Year</div>
+            <ul class="points">
+              <li>Awarded multiple times for strong academic excellence.</li>
+            </ul>
+          </div>
+          <div class="t-item">
+            <div class="role">Consistent Academic Excellence</div>
+            <div class="meta">BCA Semester 1 to Semester 5</div>
+            <ul class="points">
+              <li>Secured 9+ SGPA in every semester (1st-5th).</li>
+              <li>Achieved highest SGPA of 9.48 in 5th semester.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>// Certifications</h2>
+        <p>Certificates from hackathons, competitions, volunteering, wall magazine publications, and courses.</p>
+      </div>
+      <div class="card reveal cert-card">
+        <div class="cert-slider" aria-roledescription="carousel">
+          <button class="cert-arrow left" type="button" data-cert-prev aria-label="Previous certificate">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+              <path d="M15.5 5.5 9 12l6.5 6.5-1.4 1.4L6.2 12l7.9-7.9z"/>
+            </svg>
+          </button>
+          <div class="cert-track">
+            <figure class="cert-slide">
+              <img src="images/WhatsApp%20Image%202026-03-27%20at%208.08.13%20PM.jpeg" alt="Certification image 1">
+            </figure>
+            <figure class="cert-slide">
+              <img src="images/WhatsApp%20Image%202026-03-27%20at%208.08.46%20PM.jpeg" alt="Certification image 2">
+            </figure>
+            <figure class="cert-slide">
+              <img src="images/WhatsApp%20Image%202026-03-27%20at%208.12.46%20PM.jpeg" alt="Certification image 3">
+            </figure>
+            <figure class="cert-slide">
+              <img src="images/WhatsApp%20Image%202026-03-27%20at%208.13.34%20PM.jpeg" alt="Certification image 4">
+            </figure>
+            <figure class="cert-slide">
+              <img src="images/WhatsApp%20Image%202026-03-27%20at%208.14.19%20PM.jpeg" alt="Certification image 5">
+            </figure>
+            <figure class="cert-slide">
+              <img src="images/WhatsApp%20Image%202026-03-27%20at%208.15.09%20PM.jpeg" alt="Certification image 6">
+            </figure>
+            <figure class="cert-slide">
+              <img src="images/WhatsApp%20Image%202026-03-27%20at%208.16.52%20PM.jpeg" alt="Certification image 7">
+            </figure>
+            <figure class="cert-slide">
+              <img src="images/WhatsApp%20Image%202026-03-27%20at%208.20.56%20PM.jpeg" alt="Certification image 8">
+            </figure>
+            <figure class="cert-slide">
+              <img src="images/WhatsApp%20Image%202026-03-27%20at%208.44.40%20PM.jpeg" alt="Certification image 9">
+            </figure>
+            <figure class="cert-slide">
+              <img src="images/WhatsApp%20Image%202026-03-27%20at%208.45.15%20PM.jpeg" alt="Certification image 10">
+            </figure>
+            <figure class="cert-slide">
+              <img src="images/WhatsApp%20Image%202026-03-27%20at%208.46.02%20PM.jpeg" alt="Certification image 11">
+            </figure>
+            <figure class="cert-slide">
+              <img src="images/WhatsApp%20Image%202026-03-27%20at%208.48.23%20PM.jpeg" alt="Certification image 12">
+            </figure>
+          </div>
+          <button class="cert-arrow right" type="button" data-cert-next aria-label="Next certificate">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+              <path d="M8.5 18.5 15 12 8.5 5.5 9.9 4.1 17.8 12l-7.9 7.9z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="cert-meta">
+          <span class="cert-count" aria-live="polite">1 / 9</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>// YouTube Videos</h2>
+        <p>Incident coverage, podcasts, and creative video highlights.</p>
+      </div>
+      <div class="card reveal cert-card">
+        <div class="cert-slider" aria-roledescription="carousel">
+          <button class="cert-arrow left" type="button" data-video-prev aria-label="Previous video">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+              <path d="M15.5 5.5 9 12l6.5 6.5-1.4 1.4L6.2 12l7.9-7.9z"/>
+            </svg>
+          </button>
+          <div class="video-track">
+            <figure class="video-slide">
+              <a href="https://youtu.be/qux9l_BoPHM?si=m7bt3Yzw1xzEIDrb" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube video 1">
+                <img src="https://img.youtube.com/vi/qux9l_BoPHM/hqdefault.jpg" alt="YouTube video thumbnail 1">
+              </a>
+            </figure>
+            <figure class="video-slide">
+              <a href="https://youtu.be/Q0XdACJ0764?si=ufHzorlFcs8Hc5x3" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube video 2">
+                <img src="https://img.youtube.com/vi/Q0XdACJ0764/hqdefault.jpg" alt="YouTube video thumbnail 2">
+              </a>
+            </figure>
+            <figure class="video-slide">
+              <a href="https://youtu.be/AJuJo9__few?si=JTJHqoF-4qb965k-" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube video 3">
+                <img src="https://img.youtube.com/vi/AJuJo9__few/hqdefault.jpg" alt="YouTube video thumbnail 3">
+              </a>
+            </figure>
+            <figure class="video-slide">
+              <a href="https://youtu.be/RR07t3kcD_0?si=7229xECSWCsCHQqK" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube video 4">
+                <img src="https://img.youtube.com/vi/RR07t3kcD_0/hqdefault.jpg" alt="YouTube video thumbnail 4">
+              </a>
+            </figure>
+            <figure class="video-slide">
+              <a href="https://youtu.be/vODTLYmdDSM?si=191b8vx17qZD7QsK" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube video 5">
+                <img src="https://img.youtube.com/vi/vODTLYmdDSM/hqdefault.jpg" alt="YouTube video thumbnail 5">
+              </a>
+            </figure>
+          </div>
+          <button class="cert-arrow right" type="button" data-video-next aria-label="Next video">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+              <path d="M8.5 18.5 15 12 8.5 5.5 9.9 4.1 17.8 12l-7.9 7.9z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="cert-meta">
+          <span class="video-count" aria-live="polite">1-2 / 5</span>
+        </div>
+        <div class="cert-meta">
+          <a class="btn btn-primary more-projects-btn" href="https://www.youtube.com/@snehaMohalanobish" target="_blank" rel="noopener noreferrer" aria-label="Visit Sneha YouTube channel">
+            Visit My Channel
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>// Contact</h2>
+        <p>Let us discuss internships, collaborations, or technical opportunities.</p>
+      </div>
+      <div class="contact-wrap">
+        <div class="card reveal contact-info">
+          <p>Interested in collaborating on web products, automation tools, or internship projects.</p>
+          <div class="quick-list">
+            <span>Email: snehamohalanobish@gmail.com</span>
+            <span>Location: India</span>
+            <span>Role Preference: Developer Intern / Software Engineer Trainee</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <form>
+            <input type="text" placeholder="Your name" required>
+            <input type="email" placeholder="Your email" required>
+            <textarea placeholder="Your message" required></textarea>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Copyright 2026 Sneha Mohalanobish. Built with HTML, CSS, and JavaScript.</footer>
+
+<script>
+const lines = document.querySelectorAll(".line");
+lines.forEach((line, index) => {
+  setTimeout(() => line.classList.add("show"), 280 * index + 400);
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.18 });
+
+document.querySelectorAll(".reveal, .card").forEach((el) => observer.observe(el));
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = Number(el.dataset.target || 0);
+    let current = 0;
+    const step = Math.max(1, Math.ceil(target / 35));
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      el.textContent = current;
+    }, 32);
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.7 });
+
+document.querySelectorAll("[data-target]").forEach((el) => counterObserver.observe(el));
+
+const tiltCards = document.querySelectorAll(".tilt");
+tiltCards.forEach((card) => {
+  card.addEventListener("mousemove", (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const rotateY = ((x / rect.width) - 0.5) * 8;
+    const rotateX = ((y / rect.height) - 0.5) * -8;
+    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
+  });
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "translateY(0)";
+  });
+});
+
+const initCarousel = ({ track, slides, prev, next, count }) => {
+  if (!track || !slides.length || !prev || !next || !count) return;
+  let index = 0;
+  const total = slides.length;
+  let perView = 2;
+
+  const updatePerView = () => {
+    perView = window.matchMedia("(max-width: 980px)").matches ? 1 : 2;
+    const maxIndex = Math.max(0, total - perView);
+    if (index > maxIndex) index = maxIndex;
+  };
+
+  const update = () => {
+    updatePerView();
+    const shift = 100 / perView;
+    track.style.transform = `translateX(-${index * shift}%)`;
+    const start = index + 1;
+    const end = Math.min(index + perView, total);
+    count.textContent = `${start}-${end} / ${total}`;
+  };
+
+  prev.addEventListener("click", () => {
+    updatePerView();
+    index = Math.max(0, index - perView);
+    update();
+  });
+
+  next.addEventListener("click", () => {
+    updatePerView();
+    const maxIndex = Math.max(0, total - perView);
+    index = Math.min(maxIndex, index + perView);
+    update();
+  });
+
+  window.addEventListener("resize", update);
+  update();
+};
+
+initCarousel({
+  track: document.querySelector(".cert-track"),
+  slides: Array.from(document.querySelectorAll(".cert-slide")),
+  prev: document.querySelector("[data-cert-prev]"),
+  next: document.querySelector("[data-cert-next]"),
+  count: document.querySelector(".cert-count"),
+});
+
+initCarousel({
+  track: document.querySelector(".video-track"),
+  slides: Array.from(document.querySelectorAll(".video-slide")),
+  prev: document.querySelector("[data-video-prev]"),
+  next: document.querySelector("[data-video-next]"),
+  count: document.querySelector(".video-count"),
+});
+</script>
+</body>
+</html>
